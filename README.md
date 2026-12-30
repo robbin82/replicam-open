@@ -81,6 +81,10 @@ model from Ollama can be selected in the app under Settings → Photo recognitio
 
 - Images and models only travel between your iPhone and your Mac, encrypted with a key from the QR code.
   There is no telemetry and no server of ours.
+- **The QR code is the key, keep it secret.** Anyone who has it can connect to your station once they can reach it on
+  the network. Do not photograph or share it, and do not show it in screenshots or videos. If someone has seen it: run
+  `replicam pair --new`, then `replicam install` (restarts the station; the old key only stops working after that), and
+  pair the iPhone again.
 - A search opens the chosen website with your search term.
 - **Photo recognition with a model that is not local:** Ollama also offers cloud models, and `ollamaURL`
   can point to another computer. Photos then leave your Mac. The app warns you when you select such a

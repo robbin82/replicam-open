@@ -69,6 +69,10 @@ rund 36 GB; jedes andere Bildmodell aus Ollama lässt sich in der App unter Eins
 
 - Bilder und Modelle gehen nur zwischen deinem iPhone und deinem Mac hin und her, verschlüsselt mit einem
   Schlüssel aus dem QR-Code. Es gibt keine Telemetrie und keinen Server von uns.
+- **Der QR-Code ist der Schlüssel, halte ihn geheim.** Wer ihn hat, kann sich mit deiner Station verbinden, sobald
+  er sie im Netz erreicht. Nicht fotografieren, nicht teilen, nicht in Screenshots oder Videos zeigen. Hat ihn doch
+  jemand gesehen: `replicam pair --new`, dann `replicam install` (startet die Station neu, erst danach ist der alte
+  Schlüssel ungültig) und das iPhone neu koppeln.
 - Eine Suche öffnet die gewählte Website mit deinem Suchbegriff.
 - **Fotoerkennung mit einem Modell, das nicht lokal läuft:** Ollama bietet auch Cloud-Modelle an, und
   `ollamaURL` kann auf einen anderen Rechner zeigen. Dann verlassen Fotos deinen Mac. Die App warnt beim
