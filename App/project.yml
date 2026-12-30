@@ -1,0 +1,58 @@
+name: Replicam
+options:
+  bundleIdPrefix: com.nexus-void
+  developmentLanguage: en
+  deploymentTarget:
+    iOS: "18.0"
+  createIntermediateGroups: true
+packages:
+  Replicam:
+    path: ..
+# Team und Bundle-ID stehen in Local.xcconfig (Vorlage: Local.example.xcconfig), nicht hier.
+configFiles:
+  Debug: Replicam.xcconfig
+  Release: Replicam.xcconfig
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    CODE_SIGN_STYLE: Automatic
+targets:
+  Replicam:
+    type: application
+    platform: iOS
+    sources:
+      - Replicam
+      # Dieselben Texte wie im Paket — eine Datei je Sprache für App und Station.
+      - path: ../Sources/ReplicamCore/Resources
+        group: Replicam
+        buildPhase: resources
+    dependencies:
+      - package: Replicam
+        product: ReplicamCore
+      - package: Replicam
+        product: ReplicamTransport
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(REPLICAM_BUNDLE_ID)
+        TARGETED_DEVICE_FAMILY: "1"
+        INFOPLIST_FILE: Replicam/Info.plist
+        GENERATE_INFOPLIST_FILE: false
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+  ReplicamTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources: [ReplicamTests]
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+    dependencies:
+      - target: Replicam
+schemes:
+  Replicam:
+    build:
+      targets:
+        Replicam: all
+        ReplicamTests: [test]
+    test:
+      targets: [ReplicamTests]

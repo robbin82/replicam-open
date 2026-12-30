@@ -1,0 +1,4 @@
+// Voreinstellungen. Eigene Werte gehören in Local.xcconfig (wird nicht eingecheckt).
+REPLICAM_BUNDLE_ID = com.nexus-void.replicam
+DEVELOPMENT_TEAM =
+#include? "Local.xcconfig"

@@ -1,0 +1,2 @@
+NSCameraUsageDescription = "The camera takes the pictures for the 3D model.";
+NSLocalNetworkUsageDescription = "Pictures are sent to your own Replicam Station on your Mac for processing.";
